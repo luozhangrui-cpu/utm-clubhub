@@ -4,6 +4,7 @@ import cors from 'cors';
 import { isDemoMode } from './db.js';
 import { users } from './store/memory.js';
 import { currentUser } from './middleware/currentUser.js';
+import proposalRoutes from './routes/proposals.js';
 
 const app = express();
 app.use(cors());
@@ -17,8 +18,8 @@ app.get('/api/health', (_req, res) => {
 // Demo accounts for the user switcher, until the Authentication module is merged.
 app.get('/api/demo/users', (_req, res) => res.json(users));
 
-// Each module registers its routes here, for example:
-// app.use('/api/proposals', proposalRoutes);
+// Each module registers its routes here.
+app.use('/api/proposals', proposalRoutes); // Event Proposal and Approval (LUO ZHANGRUI)
 
 const port = Number(process.env.PORT || 5000);
 app.listen(port, () => {

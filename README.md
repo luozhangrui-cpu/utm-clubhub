@@ -40,6 +40,51 @@ Quick links to the frontend script of each module.
 
 React with Vite and Tailwind CSS for the front end, Node.js with Express for the back end, and MySQL for the database.
 
+## Getting started
+
+You need [Node.js](https://nodejs.org/) 20 or newer. MySQL is optional while developing.
+
+```bash
+# 1. Back end (http://localhost:5000)
+cd backend
+npm install
+cp .env.example .env      # leave DB_HOST empty to use demo mode
+npm run dev
+
+# 2. Front end (http://localhost:5173), in a second terminal
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 and pick a demo user (Student, Committee, Advisor or HEP) at the top right.
+
+**Demo mode.** When `DB_HOST` in `backend/.env` is empty, the API keeps its data in memory and starts with the sample data in `backend/src/store/memory.js`. Restarting the server resets it.
+
+**Using MySQL.** Create the database with `database/schema.sql`, add sample rows with `database/seed.sql`, then fill in `DB_HOST`, `DB_USER` and `DB_PASSWORD` in `backend/.env`.
+
+**Login.** Until the Authentication module is merged, the front end sends the chosen demo user in an `X-User-Id` header (`backend/src/middleware/currentUser.js`). The Authentication module will replace this with JWT.
+
+## Project structure
+
+```
+backend/
+  src/index.js            Express app; each module mounts its routes here
+  src/db.js               MySQL pool (null in demo mode)
+  src/middleware/         currentUser and requireRole
+  src/routes/             one file per module
+  src/store/memory.js     sample data for demo mode
+database/
+  schema.sql              all Sprint 1 tables
+  seed.sql                sample users and a club
+frontend/
+  src/App.jsx             layout, navigation, demo user switcher
+  src/modules.js          list of all 15 modules and their pages
+  src/modules/<subsystem>/ one page component per module
+```
+
+To add your module: write the API in `backend/src/routes/<module>.js` and mount it in `backend/src/index.js`, then replace your placeholder page in `frontend/src/modules/`.
+
 ## How we work
 
 Each member works on their own branch and does not push directly to `main`. When a module is ready, the member opens a pull request, another member reviews it, and then it is merged into `main`.

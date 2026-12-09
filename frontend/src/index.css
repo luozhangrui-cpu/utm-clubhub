@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-utm: #7a1e3c;
+  --color-utm-dark: #5c1530;
+}
+
+body {
+  @apply bg-gray-50 text-gray-900;
+}

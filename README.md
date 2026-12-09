@@ -65,6 +65,12 @@ Open http://localhost:5173 and pick a demo user (Student, Committee, Advisor or 
 
 **Login.** Until the Authentication module is merged, the front end sends the chosen demo user in an `X-User-Id` header (`backend/src/middleware/currentUser.js`). The Authentication module will replace this with JWT.
 
+### Club Activity Dashboard
+
+Open `/dashboard` as the SOF-EA Advisor to see the club's totals and open an event's faculty breakdown. Choose semester `2025/2026-2` to see the earlier sample activity, or `2025/2026-1` to see an empty semester. Committee members can view their own clubs' dashboards, and HEP can view all clubs.
+
+For MySQL, reapply `database/schema.sql` to add the dashboard tables and view to an existing database. Populate `academic_semesters` with your term dates and `club_memberships` with membership history. The dates in `database/seed.sql` and the demo store are sample dates. Dashboard totals count approved events up to today, their check-ins, and members active through the semester end or today, whichever comes first.
+
 ## Project structure
 
 ```

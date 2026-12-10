@@ -1,7 +1,7 @@
 // Data access for the Event Proposal and Approval module.
 // Uses MySQL when it is configured, otherwise the in-memory demo store.
 import { db } from '../db.js';
-import { clubs, clubCommittee, users } from '../store/memory.js';
+import { clubs, clubCommittee, tables, users } from '../store/memory.js';
 
 const mem = { proposals: [], reviews: [], notifications: [] };
 let nextId = 1;
@@ -23,6 +23,22 @@ function seedDemo() {
     },
   );
   mem.reviews.push({ review_id: 1, proposal_id: 2, reviewer_id: 3, level: 'Advisor', decision: 'Approve', comment: 'Looks good.', reviewed_at: new Date().toISOString() });
+  const sampleEvents = [
+    ['SOF-EA Python Workshop', '2026-06-10', [1, 2]],
+    ['Tech Talk: Building for the Web', '2026-11-14', [1, 2, 5, 6]],
+    ['SOF-EA Design Clinic', '2026-11-21', []],
+  ];
+  for (const [title, event_date, attendeeIds] of sampleEvents) {
+    const proposal_id = nextId++;
+    mem.proposals.push({
+      proposal_id, club_id: 1, submitted_by: 2, title, event_date,
+      description: 'Sprint 1 dashboard sample event.',
+      start_time: '14:00', end_time: '16:00', venue: 'UTM KL',
+      expected_participants: 20, budget: 0, status: 'Approved',
+      submitted_at: `${event_date}T00:00:00.000Z`,
+    });
+    tables.attendance.push(...attendeeIds.map((user_id) => ({ event_id: proposal_id, user_id })));
+  }
 }
 if (!db) seedDemo();
 

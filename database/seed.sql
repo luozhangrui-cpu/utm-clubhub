@@ -49,3 +49,10 @@ INSERT INTO attendance (event_id, user_id, checkin_time) VALUES
   (@tech_talk, 2, '2026-11-14 14:06:00'),
   (@tech_talk, 5, '2026-11-14 14:07:00'),
   (@tech_talk, 6, '2026-11-14 14:08:00');
+
+-- Sample clubs for the Club Directory module (UC04-UC06)
+INSERT INTO clubs (club_id, name, category, description, advisor_id, contact_email, is_active) VALUES
+  (2, 'UTM KL Robotics Club', 'Technology', 'Build and program robots for local and national competitions.', 3, 'robotics.kl@graduate.utm.my', TRUE),
+  (3, 'Badminton Club', 'Sports', 'Weekly training and friendly matches for all levels.', 3, 'badminton.kl@graduate.utm.my', TRUE),
+  (4, 'Photography Society', 'Arts and Culture', 'Photo walks, editing workshops and an annual exhibition.', 3, 'photo.kl@graduate.utm.my', TRUE),
+  (5, 'Chess Club', 'Sports', 'Casual and rated chess games every Friday night.', 3, 'chess.kl@graduate.utm.my', FALSE);

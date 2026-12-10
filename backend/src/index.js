@@ -5,6 +5,7 @@ import { isDemoMode } from './db.js';
 import { users } from './store/memory.js';
 import { currentUser } from './middleware/currentUser.js';
 import proposalRoutes from './routes/proposals.js';
+import attendanceRoutes from './routes/attendance.js';
 import authRoutes from './routes/auth.js';
 import dashboardRoutes from './routes/dashboard.js';
 
@@ -22,6 +23,7 @@ app.get('/api/demo/users', (_req, res) => res.json(users));
 
 // Each module registers its routes here.
 app.use('/api/proposals', proposalRoutes); // Event Proposal and Approval (LUO ZHANGRUI)
+app.use('/api/attendance', attendanceRoutes); // QR Attendance (LIU LIKAI)
 app.use('/api/auth', authRoutes); // Authentication and Authorisation (LIU XINGYU)
 app.use('/api/dashboard', dashboardRoutes);
 

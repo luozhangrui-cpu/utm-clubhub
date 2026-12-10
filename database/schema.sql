@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS notifications (
 -- Subsystem 4: Attendance and Merit (LIU LIKAI)
 CREATE TABLE IF NOT EXISTS event_qr_codes (
   qr_id       INT AUTO_INCREMENT PRIMARY KEY,
-  event_id    INT NOT NULL,
+  event_id    INT NOT NULL UNIQUE,
   token       VARCHAR(64) NOT NULL UNIQUE,
   valid_from  DATETIME NOT NULL,
   valid_until DATETIME NOT NULL,

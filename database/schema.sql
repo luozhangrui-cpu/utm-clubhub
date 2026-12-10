@@ -111,3 +111,39 @@ CREATE TABLE IF NOT EXISTS attendance (
   FOREIGN KEY (event_id) REFERENCES event_proposals(proposal_id),
   FOREIGN KEY (user_id) REFERENCES users(user_id)
 );
+-- Subsystem 5: Analytics and Reporting (YU HANG)
+CREATE TABLE IF NOT EXISTS academic_semesters (
+  semester  VARCHAR(12) PRIMARY KEY,
+  starts_on DATE NOT NULL,
+  ends_on   DATE NOT NULL,
+  CHECK (starts_on <= ends_on)
+);
+
+CREATE TABLE IF NOT EXISTS club_memberships (
+  club_id   INT NOT NULL,
+  user_id   INT NOT NULL,
+  joined_on DATE NOT NULL,
+  left_on   DATE NULL,
+  PRIMARY KEY (club_id, user_id, joined_on),
+  FOREIGN KEY (club_id) REFERENCES clubs(club_id),
+  FOREIGN KEY (user_id) REFERENCES users(user_id),
+  CHECK (left_on IS NULL OR joined_on <= left_on)
+);
+
+CREATE OR REPLACE VIEW club_activity_summary AS
+SELECT c.club_id, s.semester,
+       COUNT(DISTINCT p.proposal_id) AS total_events,
+       (SELECT COUNT(DISTINCT m.user_id) FROM club_memberships m
+         WHERE m.club_id = c.club_id AND m.joined_on <= s.cutoff
+           AND (m.left_on IS NULL OR m.left_on > s.cutoff)) AS total_members,
+       COUNT(a.attendance_id) AS total_attendance,
+       COALESCE(ROUND(COUNT(a.attendance_id) / NULLIF(COUNT(DISTINCT p.proposal_id), 0), 2), 0) AS avg_attendance
+FROM clubs c
+CROSS JOIN (
+  SELECT semester, starts_on, LEAST(ends_on, DATE(UTC_TIMESTAMP() + INTERVAL 8 HOUR)) AS cutoff
+  FROM academic_semesters
+) s
+LEFT JOIN event_proposals p ON p.club_id = c.club_id AND p.status = 'Approved'
+  AND p.event_date BETWEEN s.starts_on AND s.cutoff
+LEFT JOIN attendance a ON a.event_id = p.proposal_id
+GROUP BY c.club_id, s.semester, s.cutoff;

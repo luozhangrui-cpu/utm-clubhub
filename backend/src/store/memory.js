@@ -20,6 +20,11 @@ export const clubs = [
     contact_email: 'sofea@graduate.utm.my',
     is_active: true,
   },
+  // Sample clubs for the Club Directory module (UC04-UC06)
+  { club_id: 2, name: 'UTM KL Robotics Club', category: 'Technology', description: 'Build and program robots for local and national competitions.', advisor_id: 3, contact_email: 'robotics.kl@graduate.utm.my', is_active: true },
+  { club_id: 3, name: 'Badminton Club', category: 'Sports', description: 'Weekly training and friendly matches for all levels.', advisor_id: 3, contact_email: 'badminton.kl@graduate.utm.my', is_active: true },
+  { club_id: 4, name: 'Photography Society', category: 'Arts and Culture', description: 'Photo walks, editing workshops and an annual exhibition.', advisor_id: 3, contact_email: 'photo.kl@graduate.utm.my', is_active: true },
+  { club_id: 5, name: 'Chess Club', category: 'Sports', description: 'Casual and rated chess games every Friday night.', advisor_id: 3, contact_email: 'chess.kl@graduate.utm.my', is_active: false },
 ];
 
 export const clubCommittee = [{ club_id: 1, user_id: 2, position: 'Secretary', term: '2026/2027' }];

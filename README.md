@@ -16,25 +16,47 @@ This is the project repository of Group D, SCSE2243 Application Development Proj
 
 ## Module index
 
-Quick links to the frontend script of each module.
+Each member's subsystem, with links to the front end, back end and database of every module. Modules marked *Planned* belong to later sprints and still show a placeholder page.
 
-| Module | Frontend Script |
-| --- | --- |
-| Authentication and Authorisation | [Authentication.jsx](frontend/src/modules/user-membership/Authentication.jsx) |
-| Profile Management | [Profile.jsx](frontend/src/modules/user-membership/Profile.jsx) |
-| Membership Management | [Membership.jsx](frontend/src/modules/user-membership/Membership.jsx) |
-| Club Directory and Profile | [ClubDirectory.jsx](frontend/src/modules/club-management/ClubDirectory.jsx) |
-| Committee Management | [Committee.jsx](frontend/src/modules/club-management/Committee.jsx) |
-| Announcement and Notification | [Announcement.jsx](frontend/src/modules/club-management/Announcement.jsx) |
-| Event Proposal and Approval | [EventProposal.jsx](frontend/src/modules/event-management/EventProposal.jsx) |
-| Event Publishing and Registration | [EventRegistration.jsx](frontend/src/modules/event-management/EventRegistration.jsx) |
-| Event Calendar | [EventCalendar.jsx](frontend/src/modules/event-management/EventCalendar.jsx) |
-| QR Attendance | [QrAttendance.jsx](frontend/src/modules/attendance-merit/QrAttendance.jsx) |
-| Merit Point Tracking | [MeritPoints.jsx](frontend/src/modules/attendance-merit/MeritPoints.jsx) |
-| e-Certificate Generation | [ECertificate.jsx](frontend/src/modules/attendance-merit/ECertificate.jsx) |
-| Club Activity Dashboard | [ClubDashboard.jsx](frontend/src/modules/analytics-reporting/ClubDashboard.jsx) |
-| Participation Analytics | [ParticipationAnalytics.jsx](frontend/src/modules/analytics-reporting/ParticipationAnalytics.jsx) |
-| Report Generation and Export | [ReportExport.jsx](frontend/src/modules/analytics-reporting/ReportExport.jsx) |
+### Subsystem 1: User and Membership Management (LIU XINGYU)
+
+| Sprint | Module | FrontEnd | BackEnd | Database |
+| --- | --- | --- | --- | --- |
+| 1 | Authentication and Authorisation | • [Login, Register and Reset Password Page](frontend/src/modules/user-membership/Authentication.jsx) | • [Auth Routes](backend/src/routes/auth.js)<br>• [Auth Store](backend/src/routes/authStore.js) | • [users](database/schema.sql#L8-L18)<br>• [password_resets](database/schema.sql#L20-L27) |
+| 2 | Profile Management | • [Profile Page](frontend/src/modules/user-membership/Profile.jsx) | *Planned* | *Planned* |
+| 3 | Membership Management | • [Membership Page](frontend/src/modules/user-membership/Membership.jsx) | *Planned* | *Planned* |
+
+### Subsystem 2: Club Management (LIU ZHUOHAN)
+
+| Sprint | Module | FrontEnd | BackEnd | Database |
+| --- | --- | --- | --- | --- |
+| 1 | Club Directory and Profile | • [Club Directory, Club Profile and Edit Page](frontend/src/modules/club-management/ClubDirectory.jsx) | • [Club Routes](backend/src/routes/clubs.js)<br>• [Club Store](backend/src/routes/clubStore.js) | • [clubs](database/schema.sql#L30-L40)<br>• [club_committee](database/schema.sql#L42-L50) |
+| 2 | Committee Management | • [Committee Page](frontend/src/modules/club-management/Committee.jsx) | *Planned* | *Planned* |
+| 3 | Announcement and Notification | • [Announcement Page](frontend/src/modules/club-management/Announcement.jsx) | *Planned* | *Planned* |
+
+### Subsystem 3: Event Management (LUO ZHANGRUI)
+
+| Sprint | Module | FrontEnd | BackEnd | Database |
+| --- | --- | --- | --- | --- |
+| 1 | Event Proposal and Approval | • [Proposal Form and Review Page](frontend/src/modules/event-management/EventProposal.jsx) | • [Proposal Routes](backend/src/routes/proposals.js)<br>• [Proposal Store](backend/src/routes/proposalStore.js) | • [event_proposals](database/schema.sql#L53-L69)<br>• [proposal_reviews](database/schema.sql#L71-L81)<br>• [notifications](database/schema.sql#L83-L90) |
+| 2 | Event Publishing and Registration | • [Event Registration Page](frontend/src/modules/event-management/EventRegistration.jsx) | *Planned* | *Planned* |
+| 3 | Event Calendar | • [Event Calendar Page](frontend/src/modules/event-management/EventCalendar.jsx) | *Planned* | *Planned* |
+
+### Subsystem 4: Attendance and Merit (LIU LIKAI)
+
+| Sprint | Module | FrontEnd | BackEnd | Database |
+| --- | --- | --- | --- | --- |
+| 1 | QR Attendance | • [QR Code, Check-in and Live Attendance Page](frontend/src/modules/attendance-merit/QrAttendance.jsx) | • [Attendance Routes](backend/src/routes/attendance.js)<br>• [Attendance Store](backend/src/routes/attendanceStore.js) | • [event_qr_codes](database/schema.sql#L93-L102)<br>• [attendance](database/schema.sql#L104-L113) |
+| 2 | Merit Point Tracking | • [Merit Points Page](frontend/src/modules/attendance-merit/MeritPoints.jsx) | *Planned* | *Planned* |
+| 3 | e-Certificate Generation | • [e-Certificate Page](frontend/src/modules/attendance-merit/ECertificate.jsx) | *Planned* | *Planned* |
+
+### Subsystem 5: Analytics and Reporting (YU HANG)
+
+| Sprint | Module | FrontEnd | BackEnd | Database |
+| --- | --- | --- | --- | --- |
+| 1 | Club Activity Dashboard | • [Club Dashboard Page](frontend/src/modules/analytics-reporting/ClubDashboard.jsx) | • [Dashboard Routes](backend/src/routes/dashboard.js) | • [academic_semesters](database/schema.sql#L115-L120)<br>• [club_memberships](database/schema.sql#L122-L131)<br>• [attendance](database/schema.sql#L104-L113) |
+| 2 | Participation Analytics | • [Participation Analytics Page](frontend/src/modules/analytics-reporting/ParticipationAnalytics.jsx) | *Planned* | *Planned* |
+| 3 | Report Generation and Export | • [Report Export Page](frontend/src/modules/analytics-reporting/ReportExport.jsx) | *Planned* | *Planned* |
 
 ## Technology
 
@@ -63,7 +85,7 @@ Open http://localhost:5173 and pick a demo user (Student, Committee, Advisor or 
 
 **Using MySQL.** Create the database with `database/schema.sql`, add sample rows with `database/seed.sql`, then fill in `DB_HOST`, `DB_USER` and `DB_PASSWORD` in `backend/.env`.
 
-**Login.** Until the Authentication module is merged, the front end sends the chosen demo user in an `X-User-Id` header (`backend/src/middleware/currentUser.js`). The Authentication module will replace this with JWT.
+**Login.** The Authentication page supports register, log in and reset password; in demo mode every sample account uses the password `Demo@1234`. The other modules still read the demo user chosen at the top right, sent in an `X-User-Id` header (`backend/src/middleware/currentUser.js`), until they switch to the JWT from the Authentication module.
 
 ### Club Activity Dashboard
 

@@ -23,7 +23,7 @@ Each member's subsystem, with links to the front end, back end and database of e
 | Sprint | Module | FrontEnd | BackEnd | Database |
 | --- | --- | --- | --- | --- |
 | 1 | Authentication and Authorisation | • [Login, Register and Reset Password Page](frontend/src/modules/user-membership/Authentication.jsx) | • [Auth Routes](backend/src/routes/auth.js)<br>• [Auth Store](backend/src/routes/authStore.js) | • [users](database/schema.sql#L8-L18)<br>• [password_resets](database/schema.sql#L20-L27) |
-| 2 | Profile Management | • [Profile Page](frontend/src/modules/user-membership/Profile.jsx) | *Planned* | *Planned* |
+| 2 | Profile Management | • [Profile Page](frontend/src/modules/user-membership/Profile.jsx) | • [Profile Routes](backend/src/routes/profile.js) | • [users (profile cols)](database/schema.sql#L156-L159) |
 | 3 | Membership Management | • [Membership Page](frontend/src/modules/user-membership/Membership.jsx) | *Planned* | *Planned* |
 
 ### Subsystem 2: Club Management (LIU ZHUOHAN)
@@ -31,7 +31,7 @@ Each member's subsystem, with links to the front end, back end and database of e
 | Sprint | Module | FrontEnd | BackEnd | Database |
 | --- | --- | --- | --- | --- |
 | 1 | Club Directory and Profile | • [Club Directory, Club Profile and Edit Page](frontend/src/modules/club-management/ClubDirectory.jsx) | • [Club Routes](backend/src/routes/clubs.js)<br>• [Club Store](backend/src/routes/clubStore.js) | • [clubs](database/schema.sql#L30-L40)<br>• [club_committee](database/schema.sql#L42-L50) |
-| 2 | Committee Management | • [Committee Page](frontend/src/modules/club-management/Committee.jsx) | *Planned* | *Planned* |
+| 2 | Committee Management | • [Committee Page](frontend/src/modules/club-management/Committee.jsx) | • [Committee Routes](backend/src/routes/committees.js) | • [club_committee](database/schema.sql#L42-L50) |
 | 3 | Announcement and Notification | • [Announcement Page](frontend/src/modules/club-management/Announcement.jsx) | *Planned* | *Planned* |
 
 ### Subsystem 3: Event Management (LUO ZHANGRUI)
@@ -39,7 +39,7 @@ Each member's subsystem, with links to the front end, back end and database of e
 | Sprint | Module | FrontEnd | BackEnd | Database |
 | --- | --- | --- | --- | --- |
 | 1 | Event Proposal and Approval | • [Proposal Form and Review Page](frontend/src/modules/event-management/EventProposal.jsx) | • [Proposal Routes](backend/src/routes/proposals.js)<br>• [Proposal Store](backend/src/routes/proposalStore.js) | • [event_proposals](database/schema.sql#L53-L69)<br>• [proposal_reviews](database/schema.sql#L71-L81)<br>• [notifications](database/schema.sql#L83-L90) |
-| 2 | Event Publishing and Registration | • [Event Registration Page](frontend/src/modules/event-management/EventRegistration.jsx) | *Planned* | *Planned* |
+| 2 | Event Publishing and Registration | • [Event Registration Page](frontend/src/modules/event-management/EventRegistration.jsx) | • [Event Routes](backend/src/routes/events.js) | • [published_events](database/schema.sql#L162-L179)<br>• [event_registrations](database/schema.sql#L181-L189) |
 | 3 | Event Calendar | • [Event Calendar Page](frontend/src/modules/event-management/EventCalendar.jsx) | *Planned* | *Planned* |
 
 ### Subsystem 4: Attendance and Merit (LIU LIKAI)
@@ -47,7 +47,7 @@ Each member's subsystem, with links to the front end, back end and database of e
 | Sprint | Module | FrontEnd | BackEnd | Database |
 | --- | --- | --- | --- | --- |
 | 1 | QR Attendance | • [QR Code, Check-in and Live Attendance Page](frontend/src/modules/attendance-merit/QrAttendance.jsx) | • [Attendance Routes](backend/src/routes/attendance.js)<br>• [Attendance Store](backend/src/routes/attendanceStore.js) | • [event_qr_codes](database/schema.sql#L93-L102)<br>• [attendance](database/schema.sql#L104-L113) |
-| 2 | Merit Point Tracking | • [Merit Points Page](frontend/src/modules/attendance-merit/MeritPoints.jsx) | *Planned* | *Planned* |
+| 2 | Merit Point Tracking | • [Merit Points Page](frontend/src/modules/attendance-merit/MeritPoints.jsx) | • [Merit Routes](backend/src/routes/merit.js) | • [merit_records](database/schema.sql#L192-L203) |
 | 3 | e-Certificate Generation | • [e-Certificate Page](frontend/src/modules/attendance-merit/ECertificate.jsx) | *Planned* | *Planned* |
 
 ### Subsystem 5: Analytics and Reporting (YU HANG)
@@ -55,7 +55,7 @@ Each member's subsystem, with links to the front end, back end and database of e
 | Sprint | Module | FrontEnd | BackEnd | Database |
 | --- | --- | --- | --- | --- |
 | 1 | Club Activity Dashboard | • [Club Dashboard Page](frontend/src/modules/analytics-reporting/ClubDashboard.jsx) | • [Dashboard Routes](backend/src/routes/dashboard.js) | • [academic_semesters](database/schema.sql#L115-L120)<br>• [club_memberships](database/schema.sql#L122-L131)<br>• [attendance](database/schema.sql#L104-L113) |
-| 2 | Participation Analytics | • [Participation Analytics Page](frontend/src/modules/analytics-reporting/ParticipationAnalytics.jsx) | *Planned* | *Planned* |
+| 2 | Participation Analytics | • [Participation Analytics Page](frontend/src/modules/analytics-reporting/ParticipationAnalytics.jsx) | • [Analytics Routes](backend/src/routes/analytics.js) | • [event_registrations](database/schema.sql#L181-L189)<br>• [attendance](database/schema.sql#L104-L113) |
 | 3 | Report Generation and Export | • [Report Export Page](frontend/src/modules/analytics-reporting/ReportExport.jsx) | *Planned* | *Planned* |
 
 ## Technology

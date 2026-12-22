@@ -2,12 +2,12 @@
 // It mirrors database/seed.sql so the app behaves the same in both modes.
 
 export const users = [
-  { user_id: 1, full_name: 'Ali bin Ahmad', email: 'ali@graduate.utm.my', role: 'Student', faculty: 'MJIIT' },
-  { user_id: 2, full_name: 'Siti Nur Aisyah', email: 'siti@graduate.utm.my', role: 'Committee', faculty: 'MJIIT' },
-  { user_id: 3, full_name: 'Dr. Hafiz Rahman', email: 'hafiz@utm.my', role: 'Advisor', faculty: 'MJIIT' },
-  { user_id: 4, full_name: 'Pn. Rohana Ismail', email: 'rohana.hep@utm.my', role: 'HEP', faculty: null },
-  { user_id: 5, full_name: 'Nur Hana', email: 'hana@graduate.utm.my', role: 'Student', faculty: 'Faculty of Computing' },
-  { user_id: 6, full_name: 'Lim Kai Wen', email: 'kaiwen@graduate.utm.my', role: 'Student', faculty: 'Faculty of Engineering' },
+  { user_id: 1, full_name: 'Ali bin Ahmad', email: 'ali@graduate.utm.my', role: 'Student', faculty: 'MJIIT', phone: '012-3456789', bio: 'Final-year SE student at MJIIT.', interests: 'AI, Web Dev, Badminton' },
+  { user_id: 2, full_name: 'Siti Nur Aisyah', email: 'siti@graduate.utm.my', role: 'Committee', faculty: 'MJIIT', phone: '013-9876543', bio: 'Secretary of SOF-EA UTM KL.', interests: 'Software Engineering, Community' },
+  { user_id: 3, full_name: 'Dr. Hafiz Rahman', email: 'hafiz@utm.my', role: 'Advisor', faculty: 'MJIIT', phone: '019-2233445', bio: 'Club Advisor for MJIIT student societies.', interests: 'Mentoring, Research' },
+  { user_id: 4, full_name: 'Pn. Rohana Ismail', email: 'rohana.hep@utm.my', role: 'HEP', faculty: null, phone: '03-26154000', bio: 'Student Affairs (HEP) Officer, UTM KL.', interests: 'Student Governance' },
+  { user_id: 5, full_name: 'Nur Hana', email: 'hana@graduate.utm.my', role: 'Student', faculty: 'Faculty of Computing', phone: '011-5566778', bio: 'Computing undergrad passionate about data.', interests: 'Data Science, Photography' },
+  { user_id: 6, full_name: 'Lim Kai Wen', email: 'kaiwen@graduate.utm.my', role: 'Student', faculty: 'Faculty of Engineering', phone: '016-8899001', bio: 'Robotics and embedded systems enthusiast.', interests: 'Robotics, Chess' },
 ];
 
 export const clubs = [
@@ -45,4 +45,21 @@ export const tables = {
     { club_id: 1, user_id: 6, joined_on: '2026-09-01' },
   ],
   attendance: [],
+  publishedEvents: [
+    { event_id: 3, proposal_id: 3, club_id: 1, title: 'SOF-EA Python Workshop', description: 'Hands-on Python workshop for beginners.', event_date: '2026-06-10', start_time: '14:00', end_time: '16:00', venue: 'UTM KL', category: 'Workshop', max_participants: 20, registration_deadline: '2026-06-09', published_by: 2, published_at: '2026-06-01T08:00:00.000Z' },
+    { event_id: 4, proposal_id: 4, club_id: 1, title: 'Tech Talk: Building for the Web', description: 'Modern full-stack web engineering session.', event_date: '2026-11-14', start_time: '14:00', end_time: '16:00', venue: 'UTM KL', category: 'Tech Talk', max_participants: 5, registration_deadline: '2026-11-13', published_by: 2, published_at: '2026-11-01T08:00:00.000Z' },
+  ],
+  eventRegistrations: [
+    { registration_id: 1, event_id: 3, user_id: 1, status: 'Registered', registered_at: '2026-06-02T10:00:00.000Z' },
+    { registration_id: 2, event_id: 3, user_id: 2, status: 'Registered', registered_at: '2026-06-02T10:05:00.000Z' },
+    { registration_id: 3, event_id: 3, user_id: 5, status: 'Registered', registered_at: '2026-06-03T11:00:00.000Z' },
+    { registration_id: 4, event_id: 4, user_id: 1, status: 'Registered', registered_at: '2026-11-02T09:00:00.000Z' },
+    { registration_id: 5, event_id: 4, user_id: 2, status: 'Registered', registered_at: '2026-11-02T09:10:00.000Z' },
+    { registration_id: 6, event_id: 4, user_id: 5, status: 'Registered', registered_at: '2026-11-03T12:00:00.000Z' },
+    { registration_id: 7, event_id: 4, user_id: 6, status: 'Registered', registered_at: '2026-11-04T14:00:00.000Z' },
+  ],
+  meritRecords: [
+    { merit_id: 1, event_id: 3, user_id: 1, points: 5, role_type: 'Participant', awarded_by: 2, awarded_at: '2026-06-11T09:00:00.000Z' },
+    { merit_id: 2, event_id: 3, user_id: 2, points: 8, role_type: 'Committee', awarded_by: 3, awarded_at: '2026-06-11T09:05:00.000Z' },
+  ],
 };

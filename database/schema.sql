@@ -147,3 +147,60 @@ LEFT JOIN event_proposals p ON p.club_id = c.club_id AND p.status = 'Approved'
   AND p.event_date BETWEEN s.starts_on AND s.cutoff
 LEFT JOIN attendance a ON a.event_id = p.proposal_id
 GROUP BY c.club_id, s.semester, s.cutoff;
+
+-- ============================================================
+-- Sprint 2 Tables
+-- ============================================================
+
+-- Subsystem 1 Sprint 2: Profile Management (LIU XINGYU)
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS phone     VARCHAR(25)  NULL,
+  ADD COLUMN IF NOT EXISTS bio       TEXT         NULL,
+  ADD COLUMN IF NOT EXISTS interests VARCHAR(255) NULL;
+
+-- Subsystem 3 Sprint 2: Event Publishing and Registration (LUO ZHANGRUI)
+CREATE TABLE IF NOT EXISTS published_events (
+  event_id              INT PRIMARY KEY,
+  proposal_id           INT NOT NULL UNIQUE,
+  club_id               INT NOT NULL,
+  title                 VARCHAR(150) NOT NULL,
+  description           TEXT NOT NULL,
+  event_date            DATE NOT NULL,
+  start_time            TIME NOT NULL,
+  end_time              TIME NOT NULL,
+  venue                 VARCHAR(100) NOT NULL,
+  category              VARCHAR(50) NOT NULL DEFAULT 'General',
+  max_participants      INT NOT NULL,
+  registration_deadline DATE NOT NULL,
+  published_by          INT NOT NULL,
+  published_at          DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (proposal_id) REFERENCES event_proposals(proposal_id),
+  FOREIGN KEY (club_id) REFERENCES clubs(club_id),
+  FOREIGN KEY (published_by) REFERENCES users(user_id)
+);
+
+CREATE TABLE IF NOT EXISTS event_registrations (
+  registration_id INT AUTO_INCREMENT PRIMARY KEY,
+  event_id        INT NOT NULL,
+  user_id         INT NOT NULL,
+  status          ENUM('Registered', 'Cancelled') NOT NULL DEFAULT 'Registered',
+  registered_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY one_registration (event_id, user_id),
+  FOREIGN KEY (event_id) REFERENCES published_events(event_id),
+  FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- Subsystem 4 Sprint 2: Merit Point Tracking (LIU LIKAI)
+CREATE TABLE IF NOT EXISTS merit_records (
+  merit_id   INT AUTO_INCREMENT PRIMARY KEY,
+  event_id   INT NOT NULL,
+  user_id    INT NOT NULL,
+  points     INT NOT NULL,
+  role_type  ENUM('Participant', 'Committee') NOT NULL DEFAULT 'Participant',
+  awarded_by INT NOT NULL,
+  awarded_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY one_merit_per_event (event_id, user_id),
+  FOREIGN KEY (event_id) REFERENCES published_events(event_id),
+  FOREIGN KEY (user_id) REFERENCES users(user_id),
+  FOREIGN KEY (awarded_by) REFERENCES users(user_id)
+);

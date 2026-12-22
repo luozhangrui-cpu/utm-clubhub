@@ -62,4 +62,13 @@ export const tables = {
     { merit_id: 1, event_id: 3, user_id: 1, points: 5, role_type: 'Participant', awarded_by: 2, awarded_at: '2026-06-11T09:00:00.000Z' },
     { merit_id: 2, event_id: 3, user_id: 2, points: 8, role_type: 'Committee', awarded_by: 3, awarded_at: '2026-06-11T09:05:00.000Z' },
   ],
+  membershipApplications: [
+    { application_id: 1, club_id: 2, user_id: 1, reason: 'Interested in autonomous robotics competitions.', status: 'Pending', applied_at: '2026-12-18T10:00:00.000Z', reviewed_by: null },
+  ],
+  announcements: [
+    { announcement_id: 1, club_id: 1, posted_by: 2, title: 'SOF-EA AGM & Committee Recruitment', body: 'Join us next Friday at MJIIT Dewan Seminar for our annual general meeting.', created_at: '2026-12-15T09:00:00.000Z' },
+  ],
+  userNotifications: [
+    { notification_id: 1, user_id: 1, message: '[SOF-EA] SOF-EA AGM & Committee Recruitment', is_read: false, created_at: '2026-12-15T09:00:00.000Z' },
+  ],
 };

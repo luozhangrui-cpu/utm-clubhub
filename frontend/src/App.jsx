@@ -78,7 +78,7 @@ export default function App() {
           </Link>
           <nav className="flex flex-wrap gap-3 text-sm">
             {modules
-              .filter((m) => m.sprint <= 2)
+              .filter((m) => m.sprint <= 3)
               .map((m) => (
                 <NavLink key={m.path} to={`/${m.path}`} className={({ isActive }) => (isActive ? 'underline' : 'opacity-90')}>
                   {m.title}
